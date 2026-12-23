@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hộp quà mặt phẳng đoạn chắn</title>
+<meta name="claude:search" content="Trò chơi mở hộp quà may mắn luyện 12 bài toán trắc nghiệm phương trình mặt phẳng theo đoạn chắn (hình học Oxyz). Học sinh mở từng hộp trên kệ, chọn đáp án trong 90 phút; làm xong hết và nộp bài mới hiện điểm, quà và lời giải chi tiết có hình vẽ. Giao diện gian hàng quà màu đỏ, vàng. Quiz game, math gift box, đề kiểm tra online.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light;--red:#c4172c;--deep:#8d0c1e;--wine:#4a0712;--gold:#ffc62b;--cream:#fff6e3;--ink:#2c1015;--teal:#0b7a70;--line:#ead6bd}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--red);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.1;margin:0;font-weight:800;text-wrap:balance}
+p{margin:0}
+button{font:600 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;padding:10px 20px;border:0;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+button.go{background:var(--gold);box-shadow:0 4px 0 #c98a00}
+button.go:active{transform:translateY(3px);box-shadow:0 1px 0 #c98a00}
+button.soft{background:#f3e2c8}
+button:disabled{cursor:not-allowed;background:#e2b9b5;color:#6b2a31;box-shadow:none}
+:focus-visible{outline:3px solid #0b7a70;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+.scroll{overflow-x:auto;overflow-y:hidden}
+.katex{font-size:1.1em}
+.eq{display:flex;flex-wrap:wrap;justify-content:safe center;gap:8px 14px;margin:8px 0;padding-block:3px}.eq>span{max-width:100%}.eq .katex-display{margin:0;overflow-x:auto;overflow-y:hidden;padding-block:3px}
+@media(max-width:480px){.eq .katex{font-size:1em}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{color:#fff;padding-block:20px 14px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(30px,5vw,46px)}
+.top div:first-child{flex:1 1 190px}
+.top p{margin-top:4px;max-width:56ch}
+.clock{background:var(--wine);border-radius:16px;padding:8px 20px 6px;text-align:center;color:#fff}
+.clock b{display:block;font:800 40px/1.05 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums;color:var(--gold)}
+.clock span{font-size:14px}
+@media(max-width:480px){.top{gap:12px}.top p{font-size:14px;line-height:1.4}.clock{padding:8px 12px 6px}.clock b{font-size:30px}.clock span{font-size:13px}}
+.clock.low{background:#fff;color:var(--ink)}.clock.low b{color:var(--red)}
+</style>
+<header class="wrap top">
+  <div><h1>Hộp quà may mắn</h1><p>12 bài toán phương trình mặt phẳng theo đoạn chắn</p></div>
+  <div class="clock" id="clock"><b id="time" role="timer">90:00</b><span id="clockNote">Thời gian làm bài</span></div>
+</header>
+
+<style>
+.awn{height:46px;background:repeating-linear-gradient(90deg,var(--gold) 0 40px,var(--cream) 40px 80px);-webkit-mask:radial-gradient(circle 20px at 20px 24px,#000 98%,#0000) 0 0/40px 100%,linear-gradient(#000 0 0) 0 0/100% 24px no-repeat;mask:radial-gradient(circle 20px at 20px 24px,#000 98%,#0000) 0 0/40px 100%,linear-gradient(#000 0 0) 0 0/100% 24px no-repeat}
+.stall{background:var(--deep);padding-block:14px 30px}
+.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:26px}
+.shelf li{border-bottom:12px solid #d98a3a;box-shadow:0 7px 0 #8a4a17}
+.box{background:none;border-radius:12px;width:100%;padding:0;display:block;color:#fff;box-shadow:none;position:relative}
+.box svg{display:block;width:min(100%,168px);margin:auto;overflow:visible;transition:transform .2s}
+.box:hover svg{transform:translateY(-5px) rotate(-1.5deg)}
+.lid{transition:transform .45s cubic-bezier(.3,1.5,.5,1);transform-origin:12px 52px}
+.open .lid{transform:translate(-3px,-9px) rotate(-17deg)}
+.card{opacity:0;transform:translateY(-14px);transition:transform .4s .1s,opacity .2s .1s}
+.open .card{opacity:1;transform:none}
+.flag{position:absolute;top:8px;right:max(4px,calc(50% - 82px));background:#fff;color:var(--red);font-size:13px;line-height:1;padding:6px 8px;border-radius:8px}
+.bar{padding-block:22px 40px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:#fff}
+.bar .prog{flex:1 1 260px}
+.track{height:14px;border-radius:9px;background:var(--deep);overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+@media(min-width:1000px){.shelf{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:480px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}.bar button{flex:1 1 140px;padding-inline:10px}}
+</style>
+<main>
+<div id="play">
+  <div class="awn"></div>
+  <section class="stall" aria-label="Kệ hộp quà"><div class="wrap"><ul class="shelf" id="shelf"></ul></div></section>
+  <div class="wrap bar">
+    <div class="prog"><span id="progText" aria-live="polite">Bấm vào một hộp bất kỳ để bắt đầu.</span><div class="track"><i id="progBar"></i></div></div>
+    <button id="lucky">Mở hộp ngẫu nhiên</button>
+    <button id="submit" class="go" disabled>Nộp bài</button>
+  </div>
+</div>
+
+<style>
+.res{background:var(--cream);padding-block:28px 60px}
+.score{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+.score .big{font-size:clamp(64px,13vw,112px);line-height:.95;color:var(--red)}
+.score .big small{font-size:.35em;color:var(--ink)}
+.score h2{font-size:clamp(26px,4vw,36px)}
+.score div:nth-child(2){flex:1 1 300px}
+.gifts{list-style:none;margin:26px 0 0;padding:18px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 10px;text-align:center;font-size:14px;line-height:1.35;border-block:2px solid var(--line)}
+.gifts svg{width:min(76px,90%);display:block;margin:0 auto 4px}
+.gifts .no{color:#75545a}.gifts .no svg{filter:grayscale(1);opacity:.45}
+.rev{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:34px 0 14px}
+.rev h2{font-size:32px}
+.jump{display:flex;gap:8px;padding:4px 4px 12px}
+.jump a{flex:none;min-width:46px;height:46px;display:grid;place-items:center;border-radius:12px;font-weight:700;text-decoration:none;color:#fff;background:var(--teal)}
+.jump a.w{background:var(--red)}
+.sol{background:#fff;border-radius:18px;margin-bottom:16px;scroll-margin-top:12px}
+.sol summary{cursor:pointer;padding:16px 20px;display:flex;gap:12px;align-items:center;list-style:none;font-weight:600}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary h3{font-size:24px;flex:1}
+.sol summary::after{content:"";width:10px;height:10px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg);margin-top:-6px}
+.sol[open] summary::after{transform:rotate(225deg);margin-top:6px}
+.mark{border-radius:8px;padding:4px 10px;font-size:14px;color:#fff;background:var(--teal)}.mark.w{background:var(--red)}
+.in{padding:0 20px 22px}
+.in>*+*{margin-top:14px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0}
+.picks li{padding:9px 12px;border-radius:10px;background:#f7efe2}
+.picks .ok{background:#d3f0ea;box-shadow:inset 0 0 0 2px var(--teal)}
+.picks .bad{background:#fde0e0;box-shadow:inset 0 0 0 2px var(--red)}
+.picks em{display:block;font-style:normal;font-size:13px;font-weight:700;margin-bottom:6px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+.work ol{margin:0;padding-left:1.5em}.work li+li{margin-top:12px}.work li::marker{font-weight:700;color:var(--red)}
+figure{margin:0;background:#fff3cf;border-radius:14px;padding:10px;text-align:center;font-size:13px}
+figure svg{width:100%;max-width:290px;display:block;margin:auto}
+.idea{font-weight:600}
+.end{background:var(--gold);border-radius:10px;padding:10px 14px;font-weight:600}
+.trap{padding:10px 14px;background:#f7efe2;border-radius:10px}
+@media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}.gifts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.gifts{grid-template-columns:repeat(3,minmax(0,1fr))}.picks{grid-template-columns:minmax(0,1fr)}.in{padding-inline:16px}}
+</style>
+<section class="res" id="result" hidden><div class="wrap">
+  <div class="score">
+    <p class="big" id="mark"></p>
+    <div><h2 id="resTitle" tabindex="-1"></h2><p id="resText"></p></div>
+    <button class="go" id="again">Chơi lại từ đầu</button>
+  </div>
+  <ul class="gifts" id="gifts"></ul>
+  <div class="rev"><h2>Lời giải chi tiết</h2><button id="filter" class="soft" aria-pressed="false">Chỉ xem câu chưa đúng</button></div>
+  <nav class="jump scroll" id="jump" aria-label="Đi tới câu"></nav>
+  <div id="sols"></div>
+</div></section>
+</main>
+
+<style>
+dialog{border:0;padding:0;border-radius:22px;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--cream);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#2b0309cc}
+dialog[open]{animation:pop .3s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:translateY(40px) scale(.9);opacity:0}}
+.dhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--gold);padding:12px 22px}
+.dhead h2{font-size:26px}
+.dhead span{font-weight:700;font-variant-numeric:tabular-nums}
+.dbody{padding:20px 22px 22px}
+.ask{font-size:17px}
+.opts{border:0;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts legend{padding:0 0 8px;font-weight:600}
+.opts label{display:flex;gap:12px;align-items:center;min-height:62px;padding:8px 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f3e2c8}
+.opts label:has(:checked){box-shadow:inset 0 0 0 3px var(--red);background:#fff0ea}
+.opts label:has(:checked) b{background:var(--red);color:#fff}
+.opts label:has(:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:20px}
+.foot .left{margin-right:auto}
+.rules{padding-left:1.3em;margin:14px 0 0}.rules li+li{margin-top:8px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.dhead,.dbody{padding-inline:16px}.foot button{flex:1 1 130px;padding-inline:10px}}
+</style>
+<dialog id="dStart" aria-labelledby="hs"><div class="dhead"><h2 id="hs">Luật chơi</h2></div><div class="dbody">
+  <p>Mỗi hộp giấu một bài toán và một món quà. Vị trí các bài được xáo trộn sau mỗi lần chơi.</p>
+  <ul class="rules"><li>Em có <b>90 phút</b> cho 12 câu. Đồng hồ chạy ngay khi bấm bắt đầu và không dừng, kể cả khi tải lại trang.</li><li>Được mở lại hộp để đổi đáp án bất cứ lúc nào trước khi nộp.</li><li>Trả lời đủ 12 câu mới nộp bài được. Sau đó điểm, quà và lời giải chi tiết mới hiện ra. Hết giờ thì bài tự nộp.</li></ul>
+  <div class="foot"><button class="soft" data-x>Để sau</button><button class="go" id="start">Bắt đầu 90 phút</button></div>
+</div></dialog>
+
+<dialog id="dQ" aria-labelledby="qh"><div class="dhead"><h2 id="qh"></h2><span id="qTime"></span></div><div class="dbody">
+  <div class="ask" id="ask"></div>
+  <fieldset class="opts" id="opts"></fieldset>
+  <div class="foot"><button class="soft left" id="flag" aria-pressed="false">Đánh dấu xem lại</button><button class="soft" id="closeQ">Về kệ quà</button><button class="go" id="next">Mở hộp tiếp</button></div>
+</div></dialog>
+
+<dialog id="dOk" aria-labelledby="okh"><div class="dhead"><h2 id="okh"></h2></div><div class="dbody"><p id="okt"></p>
+  <div class="foot"><button class="soft" data-x>Quay lại</button><button class="go" id="okGo"></button></div></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+// Ngân hàng câu hỏi: sửa đề, phương án (o), đáp án (k: 0=A..3=D) và lời giải tại đây. Công thức viết trong $...$ (LaTeX).
+// f: hình vẽ = [a,b,c], tên 3 giao điểm, các điểm phụ [tên, x/a, y/b, z/c]
+const R=String.raw;
+const Q=[
+{q:R`Trong không gian với hệ trục tọa độ $Oxyz$, cho điểm $M(1;2;3)$. Gọi $A,B,C$ lần lượt là hình chiếu vuông góc của $M$ trên các trục $Ox,Oy,Oz$. Viết phương trình mặt phẳng $(ABC)$.`,
+o:[R`$\dfrac x1+\dfrac y2+\dfrac z3=1$`,R`$\dfrac x1-\dfrac y2+\dfrac z3=1$`,R`$\dfrac x1+\dfrac y2+\dfrac z3=0$`,R`$-\dfrac x1+\dfrac y2+\dfrac z3=1$`],k:0,f:[[1,2,3],'ABC',[]],
+i:R`Tìm ba giao điểm với ba trục rồi thay vào phương trình đoạn chắn $\dfrac xa+\dfrac yb+\dfrac zc=1$.`,
+s:[R`Chiếu vuông góc một điểm lên trục nào thì giữ tọa độ của trục đó, hai tọa độ còn lại bằng 0. Từ $M(1;2;3)$ ta có: $$A(1;0;0),\quad B(0;2;0),\quad C(0;0;3)$$`,R`Ba điểm nằm trên ba trục nên $a=1,\ b=2,\ c=3$.`,R`Thay vào phương trình đoạn chắn: $$(ABC):\frac x1+\frac y2+\frac z3=1$$`],
+t:R`Vế phải của phương trình đoạn chắn luôn là 1. Phương án C có vế phải bằng 0 nên đó là mặt phẳng đi qua gốc $O$.`},
+
+{q:R`Trong không gian $Oxyz$ cho điểm $M(1;2;3)$. Viết phương trình mặt phẳng $(P)$ đi qua điểm $M$ và cắt các trục tọa độ $Ox,Oy,Oz$ lần lượt tại $A,B,C$ sao cho $M$ là trọng tâm của tam giác $ABC$.`,
+o:[R`$(P):6x+3y+2z+18=0$`,R`$(P):6x+3y+2z+6=0$`,R`$(P):6x+3y+2z-18=0$`,R`$(P):6x+3y+2z-6=0$`],k:2,f:[[3,6,9],'ABC',[['M',1/3,1/3,1/3]]],
+i:R`Tọa độ trọng tâm tam giác bằng tổng tọa độ ba đỉnh chia 3. Từ đó tìm $a,b,c$.`,
+s:[R`Gọi $A(a;0;0),\ B(0;b;0),\ C(0;0;c)$.`,R`$M$ là trọng tâm tam giác $ABC$ nên: $$\frac a3=1,\quad \frac b3=2,\quad \frac c3=3\ \Rightarrow\ a=3,\ b=6,\ c=9$$`,R`Phương trình đoạn chắn: $$\frac x3+\frac y6+\frac z9=1$$`,R`Nhân hai vế với 18: $$6x+3y+2z=18\ \Leftrightarrow\ 6x+3y+2z-18=0$$`],
+t:R`Thử lại nhanh: thay $M(1;2;3)$ được $6+6+6-18=0$, đúng. Ba phương án còn lại không đi qua $M$.`},
+
+{q:R`Trong không gian với hệ trục tọa độ $Oxyz$, cho điểm $G(1;4;3)$. Mặt phẳng nào sau đây cắt các trục $Ox,Oy,Oz$ lần lượt tại $A,B,C$ sao cho $G$ là trọng tâm tứ diện $OABC$?`,
+o:[R`$\dfrac x3+\dfrac y{12}+\dfrac z9=1$`,R`$12x+3y+4z-48=0$`,R`$\dfrac x4+\dfrac y{16}+\dfrac z{12}=0$`,R`$12x+3y+4z=0$`],k:1,f:[[4,16,12],'ABC',[['G',1/4,1/4,1/4]]],
+i:R`Tọa độ trọng tâm tứ diện bằng tổng tọa độ bốn đỉnh chia 4, trong đó đỉnh $O$ có tọa độ $(0;0;0)$.`,
+s:[R`Gọi $A(a;0;0),\ B(0;b;0),\ C(0;0;c)$.`,R`$G$ là trọng tâm tứ diện $OABC$ nên: $$\frac a4=1,\quad \frac b4=4,\quad \frac c4=3\ \Rightarrow\ a=4,\ b=16,\ c=12$$`,R`Phương trình đoạn chắn: $$\frac x4+\frac y{16}+\frac z{12}=1$$`,R`Nhân hai vế với 48: $$12x+3y+4z-48=0$$`],
+t:R`Phương án A là kết quả khi chia nhầm cho 3, tức là coi $G$ là trọng tâm tam giác $ABC$. Tứ diện có 4 đỉnh nên phải chia cho 4.`},
+
+{q:R`Trong không gian với hệ tọa độ $Oxyz$, viết phương trình mặt phẳng $(P)$ đi qua $A(1;1;1)$ và $B(0;2;2)$, đồng thời cắt các tia $Ox,Oy$ lần lượt tại hai điểm $M,N$ (không trùng với gốc tọa độ $O$) sao cho $OM=2ON$.`,
+o:[R`$(P):3x+y+2z-6=0$`,R`$(P):2x+3y-z-4=0$`,R`$(P):2x+y+z-4=0$`,R`$(P):x+2y-z-2=0$`],k:3,f:[[2,1,-2],'MNK',[]],
+i:R`Đặt $M,N$ theo $a,b$. Vì cắt các tia $Ox,Oy$ nên $a>0,\ b>0$.`,
+s:[R`Giả sử $(P)$ cắt ba trục tại $M(a;0;0),\ N(0;b;0),\ K(0;0;c)$. Khi đó $(P):\dfrac xa+\dfrac yb+\dfrac zc=1$ với $a,b>0$.`,R`$(P)$ đi qua $A(1;1;1)$ và $B(0;2;2)$ nên: $$\begin{cases}\dfrac1a+\dfrac1b+\dfrac1c=1\\[6pt]\dfrac2b+\dfrac2c=1\end{cases}$$`,R`Từ phương trình dưới, $\dfrac1b+\dfrac1c=\dfrac12$. Thế vào phương trình trên được $\dfrac1a=\dfrac12$, suy ra $a=2$.`,R`$OM=2ON$ và $a,b>0$ nên $a=2b$, suy ra $b=1$.`,R`Khi đó $\dfrac1c=\dfrac12-1=-\dfrac12$, suy ra $c=-2$. Đề không yêu cầu gì về tia $Oz$ nên $c$ âm vẫn được.`,R`Vậy: $$\frac x2+\frac y1+\frac z{-2}=1\ \Leftrightarrow\ x+2y-z-2=0$$`],
+t:R`Nếu chỉ viết $|b|=1$ thì còn trường hợp $b=-1$, cho mặt phẳng $x-2y+3z-2=0$. Trường hợp này bị loại vì $N$ phải nằm trên tia $Oy$.`},
+
+{q:R`Viết phương trình mặt phẳng $(\alpha)$ đi qua $M(2;1;-3)$, biết $(\alpha)$ cắt các trục $Ox,Oy,Oz$ lần lượt tại $A,B,C$ sao cho tam giác $ABC$ nhận $M$ làm trực tâm.`,
+o:[R`$2x+5y+z-6=0$`,R`$2x+y-6z-23=0$`,R`$2x+y-3z-14=0$`,R`$3x+4y+3z-1=0$`],k:2,f:[[7,14,-14/3],'ABC',[['M',2/7,1/14,9/14]]],
+i:R`$M$ là trực tâm nên $AM\perp BC$ và $BM\perp AC$. Dùng tích vô hướng bằng 0.`,
+s:[R`Gọi $A(a;0;0),\ B(0;b;0),\ C(0;0;c)$ với $abc\ne0$. Vì $M\in(\alpha)$ nên: $$\frac2a+\frac1b-\frac3c=1\qquad(1)$$`,R`Tính các vectơ: $$\overrightarrow{AM}=(2-a;1;-3),\quad\overrightarrow{BC}=(0;-b;c)$$ $$\overrightarrow{BM}=(2;1-b;-3),\quad\overrightarrow{AC}=(-a;0;c)$$`,R`$M$ là trực tâm nên: $$\begin{cases}\overrightarrow{AM}\cdot\overrightarrow{BC}=0\\\overrightarrow{BM}\cdot\overrightarrow{AC}=0\end{cases}\Leftrightarrow\begin{cases}-b-3c=0\\-2a-3c=0\end{cases}\Leftrightarrow\begin{cases}b=-3c\\a=-\dfrac{3c}2\end{cases}$$`,R`Thay vào $(1)$: $$-\frac4{3c}-\frac1{3c}-\frac3c=1\Leftrightarrow-\frac{14}{3c}=1\Leftrightarrow c=-\frac{14}3$$ Suy ra $a=7,\ b=14$.`,R`Vậy: $$\frac x7+\frac y{14}-\frac{3z}{14}=1\ \Leftrightarrow\ 2x+y-3z-14=0$$`],
+t:R`Mẹo làm nhanh: tứ diện $OABC$ vuông tại $O$ nên $M$ là trực tâm tam giác $ABC$ khi $OM\perp(ABC)$. Lấy $\overrightarrow{OM}=(2;1;-3)$ làm vectơ pháp tuyến: $2(x-2)+(y-1)-3(z+3)=0$, ra đúng phương án C.`},
+
+{q:R`Trong không gian $Oxyz$, cho hai mặt phẳng $(P):x+4y-2z-6=0$, $(Q):x-2y+4z-6=0$. Mặt phẳng $(\alpha)$ chứa giao tuyến của $(P),(Q)$ và cắt các trục tọa độ tại các điểm $A,B,C$ sao cho hình chóp $O.ABC$ là hình chóp đều. Phương trình mặt phẳng $(\alpha)$ là`,
+o:[R`$x+y+z-6=0$`,R`$x+y+z+6=0$`,R`$x+y+z-3=0$`,R`$x+y-z-6=0$`],k:0,f:[[6,6,6],'ABC',[]],
+i:R`$(\alpha)$ phải chứa giao tuyến $d$ của $(P)$ và $(Q)$. Hình chóp $O.ABC$ đều cho ta $OA=OB=OC$.`,
+s:[R`Vectơ pháp tuyến: $\vec n_P=(1;4;-2),\ \vec n_Q=(1;-2;4)$. Tích có hướng: $$[\vec n_P,\vec n_Q]=(12;-6;-6)$$ nên giao tuyến $d$ có vectơ chỉ phương $\vec u=(2;-1;-1)$.`,R`Cho $y=z=0$, cả hai phương trình đều cho $x=6$. Vậy $d$ đi qua $M(6;0;0)$.`,R`Gọi $(\alpha):\dfrac xa+\dfrac yb+\dfrac zc=1$, có vectơ pháp tuyến $\vec n=\left(\dfrac1a;\dfrac1b;\dfrac1c\right)$. $(\alpha)$ chứa $d$ khi $M\in(\alpha)$ và $\vec n\perp\vec u$: $$\begin{cases}\dfrac6a=1\\[6pt]\dfrac2a-\dfrac1b-\dfrac1c=0\end{cases}\Leftrightarrow\begin{cases}a=6\\[2pt]\dfrac1b+\dfrac1c=\dfrac13\end{cases}$$`,R`$O.ABC$ là hình chóp đều nên $OA=OB=OC$, suy ra $|b|=|c|=|a|=6$.`,R`Để $\dfrac1b+\dfrac1c=\dfrac13$ thì cả hai phải dương: $b=c=6$, vì $\dfrac16+\dfrac16=\dfrac13$. Nếu có số âm thì tổng chỉ bằng $0$ hoặc $-\dfrac13$.`,R`Vậy: $$\frac x6+\frac y6+\frac z6=1\ \Leftrightarrow\ x+y+z-6=0$$`],
+t:R`Phương án D cũng có $OA=OB=OC=6$ và đi qua $M(6;0;0)$, nhưng không chứa $d$ vì $\vec n\cdot\vec u=2-1+1=2\ne0$.`},
+
+{q:R`Trong không gian với hệ tọa độ $Oxyz$, viết phương trình mặt phẳng $(P)$ chứa điểm $M(1;3;-2)$, cắt các tia $Ox,Oy,Oz$ lần lượt tại $A,B,C$ sao cho $\dfrac{OA}1=\dfrac{OB}2=\dfrac{OC}4$.`,
+o:[R`$2x-y-z-1=0$`,R`$x+2y+4z+1=0$`,R`$4x+2y+z+1=0$`,R`$4x+2y+z-8=0$`],k:3,f:[[2,4,8],'ABC',[]],
+i:R`Viết $a$ và $c$ theo $b$ rồi thay tọa độ $M$ để tìm $b$.`,
+s:[R`Gọi $A(a;0;0),\ B(0;b;0),\ C(0;0;c)$. Mặt phẳng cắt các tia nên $a,b,c>0$ và $OA=a,\ OB=b,\ OC=c$.`,R`Từ giả thiết: $$\frac a1=\frac b2=\frac c4\ \Rightarrow\ a=\frac b2,\quad c=2b$$`,R`$M(1;3;-2)\in(P)$ nên: $$\frac1{b/2}+\frac3b+\frac{-2}{2b}=1\Leftrightarrow\frac2b+\frac3b-\frac1b=1\Leftrightarrow\frac4b=1\Leftrightarrow b=4$$`,R`Suy ra $a=2,\ c=8$, thỏa mãn $a,b,c>0$.`,R`Vậy: $$\frac x2+\frac y4+\frac z8=1\ \Leftrightarrow\ 4x+2y+z-8=0$$`],
+t:R`$OA:OB:OC=1:2:4$ nên hệ số của $x,y,z$ tỉ lệ nghịch, tức là $4:2:1$. Phương án B viết ngược tỉ lệ này.`},
+
+{q:R`Trong không gian với hệ trục tọa độ $Oxyz$, cho bốn điểm $S(-1;6;2)$, $A(0;0;6)$, $B(0;3;0)$, $C(-2;0;0)$. Gọi $H$ là chân đường cao vẽ từ $S$ của tứ diện $S.ABC$. Phương trình mặt phẳng đi qua ba điểm $S,B,H$ là`,
+o:[R`$x+y-z-3=0$`,R`$x+y-z-3=0$`,R`$x+5y-7z-15=0$`,R`$7x+5y-4z-15=0$`],k:2,f:[[-2,3,6],'CBA',[],[-.3,.62]],
+i:R`Ba điểm $C,B,A$ nằm trên ba trục nên viết ngay được $(ABC)$. Từ đó tìm $H$, rồi viết mặt phẳng qua $S,B,H$.`,
+s:[R`Mặt phẳng $(ABC)$ theo đoạn chắn: $$\frac x{-2}+\frac y3+\frac z6=1\ \Leftrightarrow\ -3x+2y+z-6=0$$`,R`$SH\perp(ABC)$ nên $SH$ nhận $\vec n=(-3;2;1)$ làm vectơ chỉ phương: $$H(-1-3t;\ 6+2t;\ 2+t)$$`,R`Thay $H$ vào $(ABC)$: $$-3(-1-3t)+2(6+2t)+(2+t)-6=0\Leftrightarrow14t+11=0\Leftrightarrow t=-\frac{11}{14}$$ Suy ra $H\left(\dfrac{19}{14};\dfrac{31}7;\dfrac{17}{14}\right)$.`,R`$\overrightarrow{BH}=\left(\dfrac{19}{14};\dfrac{10}7;\dfrac{17}{14}\right),\ \overrightarrow{SB}=(1;-3;-2)$. Tích có hướng: $$[\overrightarrow{BH},\overrightarrow{SB}]=\left(\frac{11}{14};\frac{55}{14};-\frac{11}2\right)=\frac{11}{14}(1;5;-7)$$`,R`Mặt phẳng $(SBH)$ qua $B(0;3;0)$, có vectơ pháp tuyến $(1;5;-7)$: $$x+5(y-3)-7z=0\ \Leftrightarrow\ x+5y-7z-15=0$$`],
+t:R`Mẹo làm nhanh, không cần tìm $H$: $(SBH)$ chứa $SB$ và vuông góc với $(ABC)$, nên lấy luôn $[\overrightarrow{SB},\vec n]=(1;5;-7)$ làm vectơ pháp tuyến. (Phương án A và B trùng nhau từ đề gốc, cả hai đều sai.)`},
+
+{q:R`Trong không gian với hệ tọa độ $Oxyz$, cho mặt phẳng $(P)$ đi qua điểm $M(9;1;1)$, cắt các tia $Ox,Oy,Oz$ tại $A,B,C$ ($A,B,C$ không trùng với gốc tọa độ). Thể tích tứ diện $OABC$ đạt giá trị nhỏ nhất là bao nhiêu?`,
+o:[R`$\dfrac{81}2$`,R`$\dfrac{243}2$`,R`$\dfrac{81}6$`,R`$243$`],k:0,f:[[27,3,3],'ABC',[['M',1/3,1/3,1/3]]],
+i:R`$OA,OB,OC$ đôi một vuông góc nên $V=\dfrac16abc$. Dùng bất đẳng thức Cauchy (AM-GM) cho 3 số để tìm giá trị nhỏ nhất của $abc$.`,
+s:[R`Gọi $A(a;0;0),\ B(0;b;0),\ C(0;0;c)$ với $a,b,c>0$. Vì $M(9;1;1)\in(P)$ nên: $$\frac9a+\frac1b+\frac1c=1$$`,R`Áp dụng Cauchy cho ba số dương: $$1=\frac9a+\frac1b+\frac1c\ge3\sqrt[3]{\frac9{abc}}$$`,R`Lập phương hai vế: $$1\ge27\cdot\frac9{abc}\ \Rightarrow\ abc\ge243$$`,R`Thể tích: $$V_{OABC}=\frac16abc\ge\frac{243}6=\frac{81}2$$`,R`Dấu bằng xảy ra khi $\dfrac9a=\dfrac1b=\dfrac1c=\dfrac13$, tức là $a=27,\ b=c=3$.`],
+t:R`$243$ là giá trị nhỏ nhất của $abc$, chưa phải thể tích. Đừng quên nhân $\dfrac16$.`},
+
+{q:R`Trong không gian với hệ tọa độ $Oxyz$, cho $A(2;0;0)$, $M(1;1;1)$. Mặt phẳng $(P)$ thay đổi qua $AM$ và cắt các tia $Oy,Oz$ lần lượt tại $B,C$. Khi mặt phẳng $(P)$ thay đổi thì diện tích tam giác $ABC$ đạt giá trị nhỏ nhất bằng bao nhiêu?`,
+o:[R`$5\sqrt6$`,R`$4\sqrt6$`,R`$3\sqrt6$`,R`$2\sqrt6$`],k:1,f:[[2,4,4],'ABC',[['M',1/2,1/4,1/4]]],
+i:R`Tính diện tích bằng tích có hướng, rồi đánh giá theo tích $bc$.`,
+s:[R`Gọi $B(0;b;0),\ C(0;0;c)$ với $b,c>0$. Khi đó $(P):\dfrac x2+\dfrac yb+\dfrac zc=1$.`,R`$M(1;1;1)\in(P)$ nên: $$\frac12+\frac1b+\frac1c=1\ \Leftrightarrow\ \frac1b+\frac1c=\frac12$$`,R`Theo Cauchy: $$\frac12=\frac1b+\frac1c\ge\frac2{\sqrt{bc}}\ \Rightarrow\ \sqrt{bc}\ge4\ \Rightarrow\ bc\ge16$$`,R`$\overrightarrow{AB}=(-2;b;0),\ \overrightarrow{AC}=(-2;0;c)$ nên $[\overrightarrow{AB},\overrightarrow{AC}]=(bc;2c;2b)$ và: $$S_{ABC}=\frac12\sqrt{b^2c^2+4b^2+4c^2}$$`,R`Vì $4b^2+4c^2\ge8bc$ và $bc\ge16$ nên: $$S_{ABC}\ge\frac12\sqrt{(bc)^2+8bc}\quad\ge\frac12\sqrt{16^2+8\cdot16}=\frac12\sqrt{384}=4\sqrt6$$`,R`Dấu bằng xảy ra khi $b=c=4$.`],
+t:R`Đừng quên hệ số $\dfrac12$ trong công thức diện tích tam giác. Cả hai bất đẳng thức đều phải có dấu bằng tại cùng một bộ $b,c$ thì mới kết luận được.`},
+
+{q:R`Trong không gian với hệ trục tọa độ $Oxyz$, mặt phẳng $(P)$ đi qua điểm $M(1;2;1)$, cắt các tia $Ox,Oy,Oz$ lần lượt tại các điểm $A,B,C$ ($A,B,C$ không trùng với gốc $O$) sao cho tứ diện $OABC$ có thể tích nhỏ nhất. Mặt phẳng $(P)$ đi qua điểm nào trong các điểm dưới đây?`,
+o:[R`$N(0;2;2)$`,R`$M(0;2;1)$`,R`$P(2;0;0)$`,R`$Q(2;0;-1)$`],k:0,f:[[3,6,3],'ABC',[['M',1/3,1/3,1/3],['N',0,1/3,2/3]]],
+i:R`Dùng Cauchy để tìm $a,b,c$ khi thể tích nhỏ nhất, viết $(P)$, rồi thử từng điểm.`,
+s:[R`Gọi $A(a;0;0),\ B(0;b;0),\ C(0;0;c)$ với $a,b,c>0$. Vì $M(1;2;1)\in(P)$ nên: $$\frac1a+\frac2b+\frac1c=1$$`,R`Theo Cauchy: $$1=\frac1a+\frac2b+\frac1c\ge3\sqrt[3]{\frac2{abc}}\ \Rightarrow\ abc\ge54$$ $$V_{OABC}=\frac16abc\ge9$$`,R`Thể tích nhỏ nhất khi ba số bằng nhau. Tổng của chúng bằng 1 nên: $$\frac1a=\frac2b=\frac1c=\frac13\ \Rightarrow\ a=3,\ b=6,\ c=3$$`,R`Vậy: $$(P):\frac x3+\frac y6+\frac z3=1\ \Leftrightarrow\ 2x+y+2z-6=0$$`,R`Thử điểm $N(0;2;2)$: $0+2+4-6=0$, đúng. Ba điểm còn lại cho kết quả $-2,\ -2,\ -4$, đều khác 0.`],
+t:R`Khi thể tích $OABC$ nhỏ nhất, $M$ luôn là trọng tâm tam giác $ABC$. Nhờ vậy có thể suy ngay $a=3x_M,\ b=3y_M,\ c=3z_M$.`},
+
+{q:R`Trong không gian $Oxyz$, cho điểm $M(x;y;z)$ có tọa độ dương luôn thỏa $OM=1$; mặt phẳng $(P)$ qua $M$, $OM\perp(P)$, $d(O;(P))=1$ và mặt phẳng $(P)$ cắt các tia $Ox;Oy;Oz$ tại các điểm $A,B,C$. Giá trị nhỏ nhất của biểu thức $T=(1+OA^2)(1+OB^2)(1+OC^2)$ là:`,
+o:['24','27','64','8'],k:2,f:[[1,1,1],'ABC',[['M',1/3,1/3,1/3]]],
+i:R`Điều kiện $d(O;(P))=1$ cho một hệ thức giữa $a,b,c$. Khai triển $T$ rồi dùng Cauchy.`,
+s:[R`Gọi $A(a;0;0),\ B(0;b;0),\ C(0;0;c)$ với $a,b,c>0$. Khoảng cách từ $O$ đến $(P):\dfrac xa+\dfrac yb+\dfrac zc=1$ bằng 1: $$\frac1{\sqrt{\frac1{a^2}+\frac1{b^2}+\frac1{c^2}}}=1\ \Leftrightarrow\ \frac1{a^2}+\frac1{b^2}+\frac1{c^2}=1$$`,R`Nhân hai vế với $a^2b^2c^2$: $$a^2b^2+b^2c^2+c^2a^2=a^2b^2c^2\qquad(1)$$`,R`Theo Cauchy: $$1=\frac1{a^2}+\frac1{b^2}+\frac1{c^2}\ge3\sqrt[3]{\frac1{a^2b^2c^2}}\ \Rightarrow\ a^2b^2c^2\ge27$$`,R`Khai triển $T$ rồi dùng $(1)$: $$T=1+(a^2+b^2+c^2)\quad{}+(a^2b^2+b^2c^2+c^2a^2)+a^2b^2c^2$$ $$=1+(a^2+b^2+c^2)+2a^2b^2c^2$$`,R`Vì $a^2+b^2+c^2\ge3\sqrt[3]{a^2b^2c^2}\ge3\cdot3=9$ nên: $$T\ge1+9+2\cdot27=64$$`,R`Dấu bằng xảy ra khi $a=b=c=\sqrt3$. Lúc đó $T=(1+3)^3=64$.`],
+t:R`$27$ chỉ là giá trị nhỏ nhất của $a^2b^2c^2$, chưa phải của $T$. Luôn đọc lại xem đề hỏi biểu thức nào.`}
+];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),L='ABCD',N=Q.length,DUR=90*60*1000,KEY='hop-qua-doan-chan-1';
+const tex=(t,d)=>window.katex?katex.renderToString(t,{displayMode:d,throwOnError:false}):t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const m=h=>h.replace(/\$\$([^$]+)\$\$/g,(_,t)=>`<div class="scroll eq">${t.split(/\\quad|(?=\\Leftrightarrow|\\Rightarrow)/).map(x=>`<span>${tex(x,true)}</span>`).join('')}</div>`).replace(/\$([^$]+)\$/g,(_,t)=>tex(t,false));
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+
+// ---- hình vẽ ----
+const skin=[['#ffc62b','#e39b00','#c4172c'],['#19a596','#0b7a70','#ffe08a'],['#ff8fa6','#e0607c','#ffffff'],['#fff1d2','#e8c98f','#c4172c'],['#f2662b','#c4470f','#ffe08a'],['#5b8def','#3a66bf','#ffffff']];
+const boxSvg=(i,t)=>{const [a,b,r]=skin[(i*5+Math.floor(i/6))%6],p=i%3;
+ const deco=p==0?[[28,72],[44,96],[80,70],[94,92],[30,100],[82,102]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${r}" opacity=".75"/>`).join(''):p==1?[24,38,76,90].map(x=>`<path d="M${x} 56v56" stroke="${r}" stroke-width="4" opacity=".6"/>`).join(''):`<path d="M18 74h84M18 94h84" stroke="${r}" stroke-width="5" opacity=".6"/>`;
+ return `<svg viewBox="0 -8 120 124" aria-hidden="true"><ellipse cx="60" cy="113" rx="50" ry="5" fill="#0004"/><rect x="16" y="52" width="88" height="61" rx="4" fill="${a}"/>${deco}<path d="M92 52h8a4 4 0 0 1 4 4v53a4 4 0 0 1-4 4h-8z" fill="${b}" opacity=".7"/><rect x="52" y="52" width="16" height="61" fill="${r}"/><g class="card"><rect x="40" y="64" width="40" height="40" rx="10" fill="#fff" stroke="#2c1015" stroke-width="2"/><text x="60" y="94" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="28" fill="#c4172c">${t}</text></g><g class="lid"><rect x="10" y="36" width="100" height="20" rx="5" fill="${a}"/><path d="M10 50h100v1a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z" fill="${b}"/><rect x="52" y="36" width="16" height="20" fill="${r}"/><path d="M60 35C44 8 22 12 30 26c4 8 18 9 30 9zM60 35c16-27 38-23 30-9-4 8-18 9-30 9z" fill="${r}" stroke="${b}" stroke-width="2"/><rect x="53" y="27" width="14" height="12" rx="4" fill="${r}" stroke="${b}" stroke-width="2"/><text x="33" y="51.500" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="15" fill="#2c1015">${i+1}</text></g></svg>`};
+const GIFT=[
+['Mèo may mắn',5,'<path d="M20 34 18 8l16 12h12L62 8l-2 26z" fill="#fff" stroke="#2c1015" stroke-width="2"/><ellipse cx="40" cy="58" rx="23" ry="18" fill="#fff" stroke="#2c1015" stroke-width="2"/><ellipse cx="40" cy="34" rx="22" ry="18" fill="#fff"/><path d="M62 58c10-6 10-24 6-32-5-3-10 1-9 6l-3 18" fill="#fff" stroke="#2c1015" stroke-width="2"/><path d="M29 33q4-5 8 0M44 33q4-5 8 0M37 40q3 4 6 0" fill="none" stroke="#2c1015" stroke-width="2.500" stroke-linecap="round"/><path d="M22 48q18 10 36 0v5q-18 9-36 0z" fill="#c4172c"/><circle cx="40" cy="58" r="6" fill="#ffc62b" stroke="#a86b00" stroke-width="2"/>'],
+['Bao lì xì',4,'<rect x="18" y="8" width="44" height="64" rx="5" fill="#c4172c"/><path d="M18 12q22 26 44 0v-1a4 4 0 0 0-4-3H22a4 4 0 0 0-4 3z" fill="#8d0c1e"/><circle cx="40" cy="42" r="12" fill="#ffc62b"/><path d="M34 36h12v12H34z" fill="#c4172c" transform="rotate(45 40 42) scale(.7) translate(17 18)"/>'],
+['Gấu bông',4,'<circle cx="24" cy="18" r="9" fill="#a8622b"/><circle cx="56" cy="18" r="9" fill="#a8622b"/><ellipse cx="40" cy="58" rx="20" ry="17" fill="#c27a3c"/><ellipse cx="40" cy="60" rx="11" ry="10" fill="#f3d3a4"/><circle cx="40" cy="28" r="19" fill="#c27a3c"/><ellipse cx="40" cy="34" rx="9" ry="7" fill="#f3d3a4"/><circle cx="33" cy="25" r="2.500"/><circle cx="47" cy="25" r="2.500"/><path d="M36 31h8l-4 4z"/>'],
+['Kẹo mút',2,'<path d="M40 40v34" stroke="#d9b98c" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="28" r="21" fill="#ff8fa6"/><path d="M40 28c0-7 11-5 10 3-1 11-20 11-21-2C28 13 52 10 57 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'],
+['Cỏ bốn lá',3,'<path d="M40 40q2 20 14 32" fill="none" stroke="#23753b" stroke-width="4"/><g fill="#36a457"><circle cx="29" cy="25" r="12"/><circle cx="51" cy="25" r="12"/><circle cx="29" cy="47" r="12"/><circle cx="51" cy="47" r="12"/></g><path d="M26 22 54 50M54 22 26 50" stroke="#bfe8c6" stroke-width="2"/>'],
+['Bộ thước kẻ',3,'<path d="M12 68V12l56 56z" fill="#5b8def"/><path d="M24 56V38l18 18z" fill="#fff6e3"/><path d="M12 22h6M12 32h6M12 42h6M12 52h6" stroke="#fff" stroke-width="2"/><path d="m44 12 24 24-7 7-24-24z" fill="#ffc62b"/><path d="m50 18-3 3M56 24l-3 3M62 30l-3 3" stroke="#a86b00" stroke-width="2"/>']];
+const gSvg=g=>`<svg viewBox="0 0 80 80" aria-hidden="true">${GIFT[g][2]}</svg>`;
+// Hệ trục Oxyz: vẽ ba đoạn chắn theo dấu; hình minh họa, không theo tỉ lệ thật
+const fig=([v,nm,pts,dx])=>{const mx=Math.max(...v.map(Math.abs)),d=[dx||[-.42,.46],[1,.1],[0,-1]],S=112;
+ const len=v.map(x=>Math.sign(x)*(.62+.38*Math.abs(x)/mx)*S),at=p=>[0,1].map(k=>p.reduce((s,x,i)=>s+x*len[i]*d[i][k],0));
+ const V=[at([1,0,0]),at([0,1,0]),at([0,0,1])],ax=d.map((e,i)=>[[0,0],e.map(t=>t*Math.max(S*1.32,0))].concat([e.map(t=>len[i]<0?t*len[i]*1.12:0)]));
+ const all=V.concat(...ax),X=all.map(p=>p[0]),Y=all.map(p=>p[1]),x0=Math.min(...X)-22,y0=Math.min(...Y)-18,w=Math.max(...X)+22-x0,h=Math.max(...Y)+22-y0;
+ const T=(p,t,dx,dy,c='#2c1015',s=16)=>`<text x="${p[0]+dx}" y="${p[1]+dy}" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="${s}" font-weight="600" fill="${c}" stroke="#fff3cf" stroke-width="4" paint-order="stroke">${t}</text>`;
+ const off=[[-14,-3],[2,20],[-14,4]],G=V.map(p=>p.join()).join(' ');
+ return `<figure><svg viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="Mặt phẳng cắt ba trục tọa độ tại ${[...nm].join(', ')}"><polygon points="${G}" fill="#f2662b" opacity=".32"/>${ax.map((a,i)=>{const e=a[1],l=Math.hypot(...e),u=[e[0]/l,e[1]/l];return `<path d="M${a[2]}L${e}" stroke="#2c1015" stroke-width="1.500"/><path d="M${e}L${e[0]-u[0]*9-u[1]*4} ${e[1]-u[1]*9+u[0]*4}L${e[0]-u[0]*9+u[1]*4} ${e[1]-u[1]*9-u[0]*4}z"/>`+T(e,'xyz'[i],...[[-10,6],[8,18],[12,4]][i],'#2c1015',15)}).join('')}<polygon points="${G}" fill="none" stroke="#c4172c" stroke-width="2.500" stroke-linejoin="round"/>${pts.map(p=>{const c=at(p.slice(1));return `<path d="M0 0L${c}" stroke="#0b7a70" stroke-width="1.500" stroke-dasharray="5 4"/><circle cx="${c[0]}" cy="${c[1]}" r="4" fill="#0b7a70"/>`+T(c,p[0],12,-7,'#0b7a70')}).join('')}${V.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#c4172c"/>`+T(p,nm[i],...off[i],'#c4172c')).join('')}${T([0,0],'O',-12,-4)}</svg><figcaption>Hình minh họa, không theo tỉ lệ</figcaption></figure>`};
+
+// ---- trạng thái ----
+const fresh=()=>({ph:'idle',ord:mix(Q.keys()),gf:mix([...Array(N).keys()].map(i=>i%GIFT.length)),op:[],ans:{},fl:[],end:0,used:0});
+let S=fresh(),cur=-1,told=0,okFn=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const valid=s=>s&&Array.isArray(s.ord)&&s.ord.length===N&&s.ans&&Array.isArray(s.op)&&Array.isArray(s.gf)&&Array.isArray(s.fl);
+const done=()=>Object.keys(S.ans).length;
+
+function shelf(){
+ $('shelf').innerHTML=S.ord.map((q,i)=>{const o=S.op.includes(i),a=S.ans[q],t=a==null?(o?'?':''):L[a],f=S.fl.includes(i);
+  return `<li><button class="box${o?' open':''}" data-i="${i}" aria-label="Hộp ${i+1}, ${a!=null?'đã chọn '+L[a]:o?'đã mở, chưa trả lời':'chưa mở'}${f?', cần xem lại':''}">${boxSvg(i,t)}${f?'<span class="flag">Xem lại</span>':''}</button></li>`}).join('');
+ bar();
+}
+function bar(){
+ const n=done(),r=S.ord.filter((q,i)=>S.fl.includes(i)).length;
+ $('progBar').style.width=n/N*100+'%';
+ $('progText').textContent=S.ph==='idle'?'Bấm vào một hộp bất kỳ để bắt đầu.':n<N?`Đã trả lời ${n}/${N} câu. Trả lời đủ ${N} câu để nộp bài.`:`Đã trả lời đủ ${N} câu${r?`, còn ${r} hộp cần xem lại`:''}. Em có thể nộp bài.`;
+ $('submit').disabled=S.ph!=='play'||n<N;
+ $('lucky').disabled=S.ph==='play'&&n===N;
+ $('lucky').textContent=S.ph==='idle'?'Bắt đầu chơi':'Mở hộp ngẫu nhiên';
+}
+function tick(){
+ if(S.ph!=='play')return;
+ const l=S.end-Date.now(),t=fmt(l);
+ $('time').textContent=t;$('qTime').textContent='Còn '+t;
+ $('clock').classList.toggle('low',l<=6e5);
+ const w=l<=3e5?2:l<=6e5?1:0;if(w!==told){told=w;$('clockNote').textContent=w?`Còn dưới ${w===2?5:10} phút`:'Thời gian còn lại'}
+ if(l<=0)finish(true);
+}
+function openBox(i){
+ if(S.ph==='idle'){$('dStart').showModal();return}
+ if(S.ph!=='play')return;
+ cur=i;const q=S.ord[i];if(!S.op.includes(i))S.op.push(i);save();
+ $('qh').textContent=`Hộp quà số ${i+1}`;$('ask').innerHTML=m(Q[q].q);
+ $('opts').innerHTML='<legend>Chọn một đáp án</legend>'+Q[q].o.map((o,j)=>`<label><input type="radio" name="o" id="o${j}" value="${j}"${S.ans[q]===j?' checked':''}><b>${L[j]}</b><span>${m(o)}</span></label>`).join('');
+ flagUi();nextUi();tick();if(!$('dQ').open)$('dQ').showModal();$('dQ').scrollTop=0;
+ setTimeout(shelf,120);
+}
+const flagUi=()=>{const f=S.fl.includes(cur);$('flag').setAttribute('aria-pressed',f);$('flag').textContent=f?'Bỏ đánh dấu':'Đánh dấu xem lại'};
+const todo=()=>S.ord.map((q,i)=>i).filter(i=>i!==cur&&S.ans[S.ord[i]]==null);
+const nextUi=()=>{$('next').textContent=todo().length?'Mở hộp tiếp':'Xong, về kệ quà'};
+const rnd=()=>{const t=todo(),u=t.filter(i=>!S.op.includes(i)),p=u.length?u:t;return p[Math.floor(Math.random()*p.length)]};
+function confirmBox(h,t,b,f){$('okh').textContent=h;$('okt').textContent=t;$('okGo').textContent=b;okFn=f;$('dOk').showModal()}
+function finish(late){
+ S.ph='done';S.late=!!late;S.used=Math.min(DUR,DUR-(S.end-Date.now()));save();
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());result();$('resTitle').focus({preventScroll:true});scrollTo(0,0);
+}
+function result(){
+ const ok=q=>S.ans[q]===Q[q].k,n=Q.filter((_,q)=>ok(q)).length,sc=(n/N*10).toFixed(1).replace('.',','),un=N-done();
+ $('play').hidden=true;$('result').hidden=false;
+ $('time').textContent=fmt(S.used);$('clockNote').textContent='Thời gian đã dùng';$('clock').classList.remove('low');
+ $('mark').innerHTML=`${sc}<small>/10</small>`;
+ $('resTitle').textContent=n===N?'Tuyệt đối! Em lấy trọn cả kệ quà':n>=9?'Rất tốt, chỉ còn vài câu cần xem lại':n>=6?'Khá ổn, xem kỹ các câu sai nhé':'Đọc lời giải rồi chơi lại một lượt nữa nhé';
+ const star=S.ord.reduce((s,q,i)=>s+(ok(q)?GIFT[S.gf[i]][1]:0),0);
+ $('resText').textContent=`${S.late?'Đã hết giờ, bài được nộp tự động. ':''}Đúng ${n}/${N} câu${un?`, ${un} câu chưa làm`:''}. Mỗi câu đúng nhận món quà trong hộp: em có ${n} món, tổng ${star} sao may mắn. Sao chỉ để vui, không tính vào điểm.`;
+ $('gifts').innerHTML=S.ord.map((q,i)=>{const g=S.gf[i];return `<li class="${ok(q)?'':'no'}">${gSvg(g)}Hộp ${i+1}<br>${ok(q)?`<b>${GIFT[g][0]}</b><br>${GIFT[g][1]} sao`:'Chưa nhận được'}</li>`}).join('');
+ $('jump').innerHTML=Q.map((_,q)=>`<a href="#cau-${q+1}" class="${ok(q)?'':'w'}" aria-label="Câu ${q+1}, ${ok(q)?'đúng':'chưa đúng'}">${q+1}</a>`).join('');
+ $('sols').innerHTML=Q.map((x,q)=>{const a=S.ans[q],g=ok(q);
+  return `<details class="sol" id="cau-${q+1}" data-ok="${+g}" open><summary><h3>Câu ${q+1}</h3><span class="mark ${g?'':'w'}">${g?'Đúng':a==null?'Chưa làm':'Sai'}</span></summary><div class="in"><div>${m(x.q)}</div><ul class="picks">${x.o.map((o,j)=>`<li class="${j===x.k?'ok':j===a?'bad':''}">${j===x.k||j===a?`<em>${j===x.k?'Đáp án đúng'+(j===a?', em đã chọn':''):'Em đã chọn'}</em>`:''}<b>${L[j]}.</b> ${m(o)}</li>`).join('')}</ul><p class="idea">Hướng làm: ${m(x.i)}</p><div class="work"><ol>${x.s.map(s=>`<li>${m(s)}</li>`).join('')}</ol>${fig(x.f)}</div><p class="end">Chọn ${L[x.k]}: ${m(x.o[x.k])}</p><p class="trap"><b>Ghi nhớ:</b> ${m(x.t)}</p></div></details>`}).join('');
+ filt(false);$('filter').hidden=n===N;
+}
+function filt(on){$('filter').setAttribute('aria-pressed',on);$('filter').textContent=on?'Xem tất cả các câu':'Chỉ xem câu chưa đúng';document.querySelectorAll('.sol').forEach(d=>{d.hidden=on&&d.dataset.ok==='1'});document.querySelectorAll('.jump a').forEach(a=>{a.hidden=on&&!a.classList.contains('w')})}
+function show(){
+ if(S.ph==='play'&&S.end<=Date.now())return finish(true);
+ if(S.ph==='done')return result();
+ told=0;$('play').hidden=false;$('result').hidden=true;$('time').textContent='90:00';$('clock').classList.remove('low');$('clockNote').textContent=S.ph==='play'?'Thời gian còn lại':'Thời gian làm bài';
+ shelf();tick();
+}
+
+// ---- sự kiện ----
+$('shelf').onclick=e=>{const b=e.target.closest('.box');if(b)openBox(+b.dataset.i)};
+$('lucky').onclick=()=>{cur=-1;S.ph==='idle'?$('dStart').showModal():openBox(rnd())};
+$('start').onclick=()=>{S.ph='play';S.end=Date.now()+DUR;save();$('dStart').close();show()};
+$('opts').onchange=e=>{S.ans[S.ord[cur]]=+e.target.value;save();nextUi()};
+$('flag').onclick=()=>{S.fl=S.fl.includes(cur)?S.fl.filter(x=>x!==cur):[...S.fl,cur];save();flagUi()};
+$('closeQ').onclick=()=>$('dQ').close();
+$('next').onclick=()=>{todo().length?openBox(rnd()):$('dQ').close()};
+$('dQ').onclose=()=>{if(S.ph==='play'){shelf();$('shelf').querySelector(`[data-i="${cur}"]`)?.focus()}};
+$('submit').onclick=()=>confirmBox('Nộp bài?',`${S.fl.length?`Em còn ${S.fl.length} hộp đánh dấu xem lại. `:''}Nộp rồi thì không đổi đáp án được nữa. Điểm, quà và lời giải sẽ hiện ra ngay.`,'Nộp bài',()=>finish(false));
+$('again').onclick=()=>confirmBox('Chơi lại từ đầu?','Kết quả lần này sẽ bị xóa và các hộp quà được xáo trộn lại.','Chơi lại',()=>{S=fresh();save();show();scrollTo(0,0)});
+$('okGo').onclick=()=>{$('dOk').close();okFn&&okFn()};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('filter').onclick=()=>filt($('filter').getAttribute('aria-pressed')!=='true');
+$('jump').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();const d=document.querySelector(a.getAttribute('href'));d.open=true;d.scrollIntoView()}};
+setInterval(tick,500);
+document.addEventListener('visibilitychange',tick);
+const boot=d=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(valid(d))S=d;else if(valid(s))S=s;else save();show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
